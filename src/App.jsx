@@ -1,35 +1,43 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [inputVal, setInputVal] = useState("LUX");
+
+  let outputVal;
+
+  if (inputVal.split(" ").length == 1) {
+    outputVal = [...inputVal.toUpperCase()].map((c) => c);
+  } else {
+    outputVal = inputVal.toUpperCase().split(" ");
+  }
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
+      <main className="flex justify-center text-negro flex-col items-center h-[70vh]">
+        <div className="canvas w-[30rem] h-[30rem] text-[2rem] font-light p-3 flex flex-col justify-center">
+          <div className="flex justify-between">
+            {outputVal.map((c, i) => (
+              <span className={!i ? "font-black":""}>{c}</span>
+            ))}
+          </div>
+        </div>
+        <input
+          id="input"
+          onChange={(e) => setInputVal(e.target.value)}
+          value={inputVal}
+          type="text"
+        />
+      </main>
+      <footer className="text-center text-negro">
+        <p>LUX Generator</p>
         <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
+          <a className="underline" href="https://github.com/rip-the-slit">
+            Other things
+          </a>
         </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      </footer>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
