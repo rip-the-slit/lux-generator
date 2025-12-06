@@ -3,19 +3,23 @@
 @tailwind utilities;
 
 html {
-    font-family: "Times", "Times New Roman", serif;
-    background-color: #8194a5;
+  font-family: "Times", "Times New Roman", serif;
+  transition: all 300ms;
 }
 
 .canvas {
-    text-align: justify;
-    text-justify: inter-character;
+  text-align: justify;
+  text-justify: inter-character;
+}
+
+#input,
+.bg-option {
+  border: ridge 5px #c1a678;
 }
 
 #input {
-    justify-self: end;
-    text-align: center;
-    padding: 2px;
-    border: ridge 5px #c1a678;
-    background-image: linear-gradient(170deg,#c1a678, #a6864f);
+  background-image: linear-gradient(170deg, #c1a678, #a6864f);
+  justify-self: end;
+  text-align: center;
+  padding: 2px;
 }

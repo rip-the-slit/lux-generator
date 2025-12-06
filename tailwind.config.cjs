@@ -4,7 +4,6 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        negro: "#231f20",
         dorado: "#a6864f",
         dorado2: "#c1a678"
       }
