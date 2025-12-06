@@ -5,7 +5,7 @@ function SpacedText({ text, position }) {
       className="flex justify-between w-full"
     >
       {text.map((c, i) => (
-        <span className={!i ? "font-black" : ""}>{c}</span>
+        c.length ? <span className={!i ? "font-black" : ""}>{c}</span> : undefined
       ))}
     </div>
   );
