@@ -31,14 +31,14 @@ export default function CrossMode({ text }) {
 
   return (
     <>
-      <div className="absolute top-[4rem] h-[12rem] w-full overflow-hidden">
+      <div key={"cross-x"} className="absolute top-[4rem] h-[12rem] w-full overflow-hidden">
         {positions.x.map((pos) => (
-          <SpacedText text={textX} position={pos} />
+          <SpacedText key={"x" + pos} text={textX} position={pos} />
         ))}
       </div>
-      <div className="absolute h-full w-[8rem] overflow-hidden">
+      <div key={"cross-y"} className="absolute h-full w-[8rem] overflow-hidden">
         {positions.y.map((pos) => (
-          <SpacedText text={textY} position={pos} />
+          <SpacedText key={"y" + pos} text={textY} position={pos} />
         ))}
       </div>
     </>
