@@ -4,7 +4,7 @@ import RowsMode from "./modes/RowsMode";
 import CrossMode from "./modes/CrossMode";
 
 function App() {
-  const [inputVal, setInputVal] = useState("LUX");
+  const [inputVal, setInputVal] = useState("lux");
   const [textMode, setTextMode] = useState(0);
 
   let outputVal;
@@ -21,10 +21,10 @@ function App() {
 
   return (
     <>
-      <main className="flex justify-center text-negro flex-col items-center h-[70vh]">
+      <main className="flex justify-center text-negro flex-col items-center min-h-[70vh]">
         <div
           onClick={() => setTextMode((prev) => (prev == 2 ? 0 : prev + 1))}
-          className="canvas relative w-[30rem] h-[30rem] text-[2rem] font-light flex flex-col justify-center items-center overflow-hidden"
+          className="canvas relative scale-[0.6] md:scale-100 min-w-[30rem] min-h-[30rem] text-[2rem] p-2 font-light cursor-pointer select-none flex flex-col justify-center items-center overflow-hidden"
         >
           {(() => {
             switch (textMode) {
