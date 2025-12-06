@@ -1,26 +1,20 @@
 import { useState } from "react";
-
-function SpacedText({ text, position }) {
-  return (
-    <div
-      style={position ? { position: "absolute", top: position } : {}}
-      className="flex justify-between w-full"
-    >
-      {text.map((c, i) => (
-        <span className={!i ? "font-black" : ""}>{c}</span>
-      ))}
-    </div>
-  );
-}
+import { SpacedText } from "./modes/utilities";
+import RowsMode from "./modes/RowsMode";
+import CrossMode from "./modes/CrossMode";
 
 function App() {
   const [inputVal, setInputVal] = useState("LUX");
-  const [textMode, setTextMode] = useState(true);
+  const [textMode, setTextMode] = useState(0);
 
   let outputVal;
 
   if (inputVal.split(" ").length == 1) {
-    outputVal = [...inputVal.toUpperCase()].map((c) => c);
+    if (textMode) {
+      outputVal = (inputVal.toUpperCase() + " ").repeat(4).split(" ");
+    } else {
+      outputVal = [...inputVal.toUpperCase()].map((c) => c);
+    }
   } else {
     outputVal = inputVal.toUpperCase().split(" ");
   }
@@ -28,20 +22,20 @@ function App() {
   return (
     <>
       <main className="flex justify-center text-negro flex-col items-center h-[70vh]">
-        <div onClick={() => setTextMode(prev => !prev)} className="canvas relative w-[30rem] h-[30rem] text-[2rem] font-light flex flex-col justify-center">
-          
-          {textMode ? (
-            <>
-              <SpacedText text={outputVal} position={"60%"}></SpacedText>
-              <SpacedText text={outputVal} position={"63%"}></SpacedText>
-              <SpacedText text={outputVal} position={"44%"}></SpacedText>
-              <SpacedText text={outputVal} position={"29%"}></SpacedText>
-              <SpacedText text={outputVal} position={"30%"}></SpacedText>
-
-            </>
-          ) : (
-            <SpacedText text={outputVal}></SpacedText>
-          )}
+        <div
+          onClick={() => setTextMode((prev) => (prev == 2 ? 0 : prev + 1))}
+          className="canvas relative w-[30rem] h-[30rem] text-[2rem] font-light flex flex-col justify-center"
+        >
+          {(() => {
+            switch (textMode) {
+              case 0:
+                return <SpacedText text={outputVal}></SpacedText>;
+              case 1:
+                return <RowsMode text={outputVal}></RowsMode>;
+              case 2:
+                return <CrossMode text={outputVal}></CrossMode>;
+            }
+          })()}
         </div>
         <input
           id="input"
