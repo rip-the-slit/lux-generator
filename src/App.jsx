@@ -24,7 +24,7 @@ function App() {
       <main className="flex justify-center text-negro flex-col items-center h-[70vh]">
         <div
           onClick={() => setTextMode((prev) => (prev == 2 ? 0 : prev + 1))}
-          className="canvas relative w-[30rem] h-[30rem] text-[2rem] font-light flex flex-col justify-center"
+          className="canvas relative w-[30rem] h-[30rem] text-[2rem] font-light flex flex-col justify-center items-center overflow-hidden"
         >
           {(() => {
             switch (textMode) {
