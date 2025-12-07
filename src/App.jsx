@@ -3,6 +3,9 @@ import { SpacedText } from "./modes/utilities";
 import RowsMode from "./modes/RowsMode";
 import CrossMode from "./modes/CrossMode";
 import BgSelector from "./BgSelector";
+import SaveButton from "./SaveButton";
+
+const modes = [SpacedText, RowsMode, CrossMode];
 
 const backgrounds = [
   { name: "blue", color: "#8194a5", textColor: "#231f20" },
@@ -12,7 +15,7 @@ const backgrounds = [
 
 function App() {
   const [inputVal, setInputVal] = useState("lux");
-  const [textMode, setTextMode] = useState(0);
+  const [textMode, setTextMode] = useState(2);
   const [bgIndex, setBgIndex] = useState(0);
 
   let outputVal;
@@ -41,27 +44,22 @@ function App() {
 
       <main className="flex justify-center flex-col items-center min-h-[70vh]">
         <div
+          title="Click to switch modes"
           onClick={() => setTextMode((prev) => (prev == 2 ? 0 : prev + 1))}
           className="canvas relative scale-[0.6] md:scale-100 min-w-[30rem] min-h-[30rem] text-[2rem] p-2 font-light cursor-pointer select-none flex flex-col justify-center items-center overflow-hidden"
         >
-          {(() => {
-            switch (textMode) {
-              case 0:
-                return <SpacedText text={outputVal}></SpacedText>;
-              case 1:
-                return <RowsMode text={outputVal}></RowsMode>;
-              case 2:
-                return <CrossMode text={outputVal}></CrossMode>;
-            }
-          })()}
+          {modes[textMode]({text: outputVal})}
         </div>
-        <input
-          id="input"
-          onChange={(e) => setInputVal(e.target.value)}
-          value={inputVal}
-          type="text"
-          style={{ color: "#231f20" }}
-        />
+        <span className="relative">
+          <input
+            id="input"
+            onChange={(e) => setInputVal(e.target.value)}
+            value={inputVal}
+            type="text"
+            style={{ color: "#231f20" }}
+          />
+          <SaveButton />
+        </span>
       </main>
       <footer className="text-center">
         <p>LUX Generator</p>
