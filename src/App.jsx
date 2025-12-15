@@ -4,6 +4,7 @@ import RowsMode from "./modes/RowsMode";
 import CrossMode from "./modes/CrossMode";
 import BgSelector from "./BgSelector";
 import SaveButton from "./SaveButton";
+import ChangingText from "./ChangingText";
 
 const modes = [SpacedText, RowsMode, CrossMode];
 
@@ -12,6 +13,12 @@ const backgrounds = [
   { name: "white", color: "white", textColor: "#231f20" },
   { name: "brown", color: "#231f20", textColor: "white" },
 ];
+
+const footerTexts = [
+  "LUX Generator",
+  "Click the image to switch between different modes",
+  "Click the feather icon to save",
+]
 
 function App() {
   const [inputVal, setInputVal] = useState("lux");
@@ -62,7 +69,7 @@ function App() {
         </span>
       </main>
       <footer className="text-center">
-        <p>LUX Generator</p>
+        <ChangingText texts={footerTexts}/>
         <p>
           <a className="underline" href="https://github.com/rip-the-slit">
             Other things

@@ -23,3 +23,39 @@ html {
   text-align: center;
   padding: 2px;
 }
+
+#changing-text {
+  --text-width: 0px;
+  animation: fadeIn 1.5s forwards;
+  mask: linear-gradient(60deg, white 45%, transparent 60%);
+  mask-size: calc(var(--text-width) * 2) 100%;
+  mask-position: 100%;
+  mask-repeat: no-repeat;
+  font-style: italic;
+  overflow: visible;
+}
+
+@keyframes fadeIn {
+  100% {
+    mask-position: 0%;
+  }
+}
+
+#light-ray {
+  background: no-repeat center/120% url(./assets/light-ray.png),
+    radial-gradient(white, transparent 70%);
+  top: 0;
+  left: 0;
+  animation: glowOver 1.5s forwards;
+  scale: 1;
+}
+
+@keyframes glowOver {
+  50% {
+    scale: 1;
+  }
+  100% {
+    translate: calc(var(--text-width) + 20px);
+    scale: 0;
+  }
+}
